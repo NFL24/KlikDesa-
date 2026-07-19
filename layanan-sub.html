@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan Desa - KlikDesa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background:#f1f8e9; /* Latar Belakang Sangat Terang */
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    nav {
+      margin-bottom: 20px;
+    }
+    nav button {
+      margin: 5px;
+      padding: 10px 15px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    nav button:hover {
+      background: #1b5e20;
+    }
+    nav button.active {
+      background: #1b5e20;
+      font-weight: bold;
+      transform: scale(1.05);
+    }
+
+    .form-layanan {
+      display: none;
+      background: #d9efdc;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button[type="submit"] {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background: #1b5e20;
+    }
+
+    .hasil {
+      margin-top: 15px;
+      padding: 10px;
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-radius: 6px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Halaman Layanan Desa</h1>
+    <p>Pilih layanan di bawah untuk mengisi formulir.</p>
+  </header>
+
+  <nav>
+    <button onclick="tampilForm('administrasi', this)">Administrasi</button>
+    <button onclick="tampilForm('penduduk', this)">Data Penduduk</button>
+    <button onclick="tampilForm('bantuan', this)">Permohonan Bantuan</button>
+    <button onclick="tampilForm('pengaduan', this)">Pengaduan</button>
+    <button onclick="tampilForm('perizinan', this)">Perizinan & UMKM</button>
+    <button onclick="tampilForm('agenda', this)">Agenda Desa</button>
+  </nav>
+
+  <!-- FORM ADMINISTRASI -->
+  <section id="form-administrasi" class="form-layanan">
+    <h2>Layanan Administrasi Desa</h2>
+    <form>
+      <label>Nama Lengkap :</label>
+      <input type="text" name="nama" required>
+      <label>NIK:</label>
+      <input type="text" name="nik" required>
+      <label>Jenis Administrasi :</label>
+      <select name="jenis" required>
+        <option>SKTM</option>
+        <option>Domisili</option>
+        <option>Pengantar Nikah</option>
+        <option>Kelahiran</option>
+        <option>Kematian</option>
+        <option>SKU</option>
+        <option>Pindah Penduduk</option>
+      </select>
+      <label>Keterangan Tambahan :</label>
+      <textarea name="keterangan"></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+    <div class="hasil"></div>
+  </section>
+
+  <!-- FORM PENDUDUK -->
+  <section id="form-penduduk" class="form-layanan">
+    <h2>Layanan Data Penduduk</h2>
+    <form>
+      <label>NIK / KK :</label>
+      <input type="text" name="nikkk" required>
+      <label>Jenis Data :</label>
+      <select name="laporan" required>
+        <option>Cetak Biodata</option>
+        <option>Jumlah Warga</option>
+        <option>Data Usia / Jenis Kelamin</option>
+      </select>
+      <button type="submit">Cek Data</button>
+    </form>
+    <div class="hasil"></div>
+  </section>
+
+  <!-- FORM BANTUAN -->
+  <section id="form-bantuan" class="form-layanan">
+    <h2>Layanan Permohonan Bantuan</h2>
+    <form>
+      <label>Nama :</label>
+      <input type="text" name="nama" required>
+      <label>NIK :</label>
+      <input type="text" name="nik" required>
+      <label>Jenis Bantuan :</label>
+      <select name="jenis" required>
+        <option>Bansos</option>
+        <option>UMKM Desa</option>
+        <option>Bantuan Rumah</option>
+      </select>
+      <button type="submit">Ajukan</button>
+    </form>
+    <div class="hasil"></div>
+  </section>
+
+  <!-- FORM PENGADUAN -->
+  <section id="form-pengaduan" class="form-layanan">
+    <h2>Layanan Pengaduan & Aspirasi</h2>
+    <form>
+      <label>Nama :</label>
+      <input type="text" name="nama" required>
+      <label>Jenis Laporan :</label>
+      <select name="jenis" required>
+        <option>Jalan Rusak</option>
+        <option>Lampu Jalan Mati</option>
+        <option>Saran Program</option>
+      </select>
+      <label>Detail :</label>
+      <textarea name="detail" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+    <div class="hasil"></div>
+  </section>
+
+  <!-- FORM PERIZINAN -->
+  <section id="form-perizinan" class="form-layanan">
+    <h2>Layanan Perizinan & UMKM</h2>
+    <form>
+      <label>Nama :</label>
+      <input type="text" name="nama" required>
+      <label>Jenis Izin :</label>
+      <select name="jenis" required>
+        <option>Usaha Mikro Kecil</option>
+        <option>Pendaftaran Produk</option>
+        <option>Izin Keramaian</option>
+      </select>
+      <label>Keterangan Tambahan :</label>
+      <textarea name="keterangan"></textarea>
+      <button type="submit">Ajukan</button>
+    </form>
+    <div class="hasil"></div>
+  </section>
+
+  <!-- FORM AGENDA -->
+  <section id="form-agenda" class="form-layanan">
+    <h2>Layanan Jadwal & Agenda Desa</h2>
+    <form>
+      <label>Nama :</label>
+      <input type="text" name="nama" required>
+      <label>Agenda :</label>
+      <select name="agenda" required>
+        <option>Posyandu</option>
+        <option>Rapat Desa</option>
+        <option>Musyawarah</option>
+        <option>Gotong Royong</option>
+      </select>
+      <button type="submit">Daftar</button>
+    </form>
+    <div class="hasil"></div>
+  </section>
+
+  <script>
+    function tampilForm(id, btn) {
+      // sembunyikan semua form
+      document.querySelectorAll(".form-layanan").forEach(f => f.style.display = "none");
+      // tampilkan form sesuai tombol
+      document.getElementById("form-" + id).style.display = "block";
+
+      // hapus active di semua tombol
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      // kasih active di tombol yang diklik
+      btn.classList.add("active");
+    }
+
+    // fungsi untuk submit form
+    document.querySelectorAll("form").forEach(form => {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        // Ambil data dari form
+        let formData = new FormData(this);
+        let dataObj = {};
+        for (let [key, value] of formData.entries()) {
+          dataObj[key] = value;
+        }
+        
+        // Tentukan jenis layanan dari ID section
+        let sectionId = this.closest('section').id; // misal: "form-administrasi"
+        let layananType = sectionId.replace('form-', ''); // jadi: "administrasi"
+        
+        // Mapping nama layanan yang lebih deskriptif
+        let layananNames = {
+          'administrasi': 'Layanan Administrasi Desa',
+          'penduduk': 'Layanan Data Penduduk',
+          'bantuan': 'Layanan Permohonan Bantuan',
+          'pengaduan': 'Layanan Pengaduan & Aspirasi',
+          'perizinan': 'Layanan Perizinan & UMKM',
+          'agenda': 'Layanan Jadwal & Agenda Desa'
+        };
+        
+        // Disable tombol submit
+        let submitBtn = this.querySelector('button[type="submit"]');
+        let originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim...';
+        
+        // Kirim ke backend
+        fetch('backend/submit_layanan.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: `layanan_type=${encodeURIComponent(layananNames[layananType])}&data=${encodeURIComponent(JSON.stringify(dataObj))}`
+        })
+        .then(response => response.json())
+        .then(data => {
+          if(data.success) {
+            // Tampilkan hasil di div hasil
+            let hasil = this.nextElementSibling;
+            hasil.innerHTML = `
+              <h4 style="color: #2e7d32;">✓ ${data.message}</h4>
+              <p>Data Anda telah masuk dalam antrian. Silakan cek status di halaman Layanan.</p>
+            `;
+            hasil.style.display = "block";
+            
+            // Reset form
+            this.reset();
+            
+            // Redirect ke layanan.php setelah 3 detik
+            setTimeout(() => {
+              if(confirm('Pengajuan berhasil! Apakah Anda ingin kembali ke halaman Layanan?')) {
+                window.location.href = 'layanan.php';
+              }
+            }, 2000);
+          } else {
+            // Tampilkan error
+            let hasil = this.nextElementSibling;
+            hasil.innerHTML = `
+              <h4 style="color: #f44336;">✗ ${data.message}</h4>
+            `;
+            hasil.style.display = "block";
+          }
+          
+          // Enable kembali tombol
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Terjadi kesalahan koneksi. Silakan coba lagi.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        });
+      });
+    });
+
+    // tampilkan default (Administrasi) saat load pertama
+    window.onload = () => {
+      document.querySelector("nav button").click();
+    };
+  </script>
+</body>
+</html>

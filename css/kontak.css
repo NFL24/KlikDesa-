@@ -1,0 +1,98 @@
+.hero-contact {
+  min-height: 200px;
+  /* Ganti URL gambar dan buat overlay lebih transparan */
+  background: linear-gradient(rgba(46,125,50,0.5), rgba(46,125,50,0.5)), url('image_d9abf9.jpg') center no-repeat; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white); 
+  text-align: center;
+  padding: 15px;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: heroPop 0.5s ease forwards;
+  animation-delay: 0.2s; 
+}
+
+
+.hero-text h1 {
+  color: var(--white); 
+  font-size: 36px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.hero-text p {
+  color: var(--white);
+}
+
+/* Contact Info Box */
+.contact-section { 
+  display: flex;
+  justify-content: center; 
+  padding: 40px 20px; 
+}
+
+.contact-box {
+  background-color: white; 
+  padding: 30px; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+  max-width: 500px; 
+  width: 100%; 
+  text-align: left; 
+  animation: popIn 0.8s ease forwards; 
+  animation-delay: 0.5s;
+}
+
+.contact-box h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: black;
+}
+
+.contact-box p {
+  margin-bottom: 10px; 
+  line-height: 1.6; 
+}
+
+.contact-box p strong {
+  color: #333; 
+}
+
+
+.contact-box button {
+  background-color: var(--primary-color); 
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+  margin-top: 20px; 
+}
+
+.contact-box button:hover {
+  background-color: var(--secondary-color);
+}
+
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+  outline: 2px solid var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+
+@keyframes heroPop {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

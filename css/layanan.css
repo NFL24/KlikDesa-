@@ -1,0 +1,40 @@
+/* Section Layanan */
+.layanan-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 140px 20px 50px 20px;
+}
+
+/* Card */
+.layanan-card {
+  background-color: #e8f5e9;
+  border-radius: 10px;
+  width: 300px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: scale(0.8);
+  animation: fadeInPop 0.8s ease forwards;
+}
+
+.layanan-card h2 { font-size: 20px; margin-bottom: 10px; }
+.layanan-card p { font-size: 14px; margin-bottom: 15px; }
+.layanan-card button {
+  padding: 10px; font-weight: bold;
+  border: none; border-radius: 5px;
+  cursor: pointer;
+  background-color: #2f7f33;
+  color: white;
+}
+.layanan-card button:hover { opacity: 0.8; }
+
+/* Animasi fade-in pop */
+@keyframes fadeInPop {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Responsif */
+@media (max-width: 992px) { .layanan-card { width: 80%; } }

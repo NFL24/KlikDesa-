@@ -1,0 +1,8 @@
+#kredensial db
+Backend/db.php
+
+#file sistem
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

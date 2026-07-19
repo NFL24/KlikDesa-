@@ -1,0 +1,255 @@
+/* Hero / Header */
+.hero-pengumuman {
+  min-height: 200px;
+  background: linear-gradient(rgba(46,125,50,0.7), rgba(46,125,50,0.7)),
+              url('https://source.unsplash.com/1600x400/?village,announcement') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero-pengumuman h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+  animation: fadeInPop 1s ease forwards;
+}
+
+.hero-pengumuman p {
+  font-size: 18px;
+  animation: fadeInPop 1s ease 0.3s forwards;
+  opacity: 0;
+}
+
+/* Main Content */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Tombol dropdown utama */
+.dropdown-toggle {
+  cursor: pointer;
+  background: white;
+  padding: 20px 25px;
+  margin: 0 auto 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: #2e7d32;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dropdown-toggle:hover {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(46, 125, 50, 0.2);
+}
+
+.dropdown-toggle span:first-child {
+  flex: 1;
+}
+
+#arrow {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+  color: #2e7d32;
+}
+
+.dropdown-toggle.active #arrow {
+  transform: rotate(180deg);
+}
+
+/* Panel dropdown */
+.dropdown {
+  margin: 0 auto 30px;
+  padding: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: all 0.4s ease;
+  align-items: center;
+}
+
+.dropdown.show {
+  max-height: 200px;
+  opacity: 1;
+  padding: 15px;
+}
+
+.dropdown button {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border: 2px solid #2e7d32;
+  border-radius: 10px;
+  background: white;
+  color: #2e7d32;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dropdown button:hover {
+  background: #2e7d32;
+  color: white;
+  transform: translateX(5px);
+}
+
+/* Konten pengumuman */
+.content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.content.show {
+  max-height: 1000px;
+  opacity: 1;
+  padding: 25px;
+}
+
+.content h2 {
+  color: #2e7d32;
+  font-size: 24px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #e8f5e9;
+}
+
+.content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.content ul li {
+  padding: 15px;
+  margin: 10px 0;
+  background: #f1f8e9;
+  border-left: 4px solid #2e7d32;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+}
+
+.content ul li:hover {
+  background: #e8f5e9;
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(46, 125, 50, 0.2);
+}
+
+.content ul li strong {
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+/* Input search desa */
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 0 0 20px 0;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: 'Didact Gothic', sans-serif;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+}
+
+input[type="text"]::placeholder {
+  color: #999;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.empty-state p {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* Animasi fadeInPop dari global.css */
+@keyframes fadeInPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .hero-pengumuman h1 {
+    font-size: 28px;
+  }
+
+  .hero-pengumuman p {
+    font-size: 16px;
+  }
+
+  main {
+    padding: 30px 15px;
+  }
+
+  .dropdown-toggle {
+    padding: 15px 20px;
+    font-size: 16px;
+  }
+
+  .content h2 {
+    font-size: 20px;
+  }
+
+  .content ul li {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-pengumuman {
+    min-height: 150px;
+  }
+
+  .hero-pengumuman h1 {
+    font-size: 24px;
+  }
+
+  .dropdown-toggle {
+    padding: 12px 15px;
+    font-size: 15px;
+  }
+}

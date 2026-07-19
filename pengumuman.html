@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman - KlikDesa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/all.css">
+  <link rel="stylesheet" href="css/pengumuman.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-left">
+        <img src="img/logo_KlikDesa.jpeg" alt="Logo KlikDesa" class="logo"></img>
+        <span class="desa-name">KlikDesa</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.php" >Beranda</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="pengumuman.html" class="active">Pengumuman</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+</nav>
+
+  <!-- Hero / Header -->
+  <section class="hero-pengumuman">
+    <div>
+      <h1>Pengumuman KlikDesa</h1>
+      <p>Informasi terbaru untuk masyarakat desa</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- Tombol utama dengan panah -->
+    <div class="dropdown-toggle" onclick="toggleDropdown()">
+      <span>Lihat Pengumuman</span>
+      <span id="arrow">▼</span>
+    </div>
+
+    <!-- Panel pilihan (umum / desa tertentu) -->
+    <div id="dropdownPanel" class="dropdown hidden">
+      <button onclick="showUmum()">Pengumuman Umum</button>
+      <button onclick="showDesa()">Desa Tertentu</button>
+    </div>
+
+    <!-- Konten umum -->
+    <div id="umum" class="content hidden">
+      <h2>Pengumuman Umum</h2>
+      <ul>
+        <li><strong>Pendaftaran Bantuan UMKM</strong> - Dibuka sampai 15 Oktober 2025. Daftar di kantor desa atau melalui layanan online KlikDesa.</li>
+        <li><strong>Program Vaksinasi Gratis</strong> - Setiap hari Rabu di Balai Desa pukul 09.00 - 15.00 WIB.</li>
+        <li><strong>Gotong Royong Massal</strong> - Minggu depan, seluruh warga diharapkan hadir untuk membersihkan saluran air.</li>
+        <li><strong>Pelatihan Digital</strong> - Workshop gratis penggunaan smartphone untuk lansia, setiap Jumat pagi.</li>
+      </ul>
+    </div>
+
+    <!-- Konten desa tertentu -->
+    <div id="desa" class="content hidden">
+      <h2>Pengumuman Desa Tertentu</h2>
+      <input type="text" id="searchDesa" placeholder="🔍 Cari nama desa..." onkeyup="filterDesa()">
+      
+      <ul id="desaList">
+        <li><strong>Desa Suka Maju:</strong> Lomba 17 Agustus di lapangan desa. Pendaftaran dibuka untuk semua kategori umur.</li>
+        <li><strong>Desa Tani Jaya:</strong> Penyuluhan pertanian modern hari Rabu, 10 Oktober 2025 di Balai Desa.</li>
+        <li><strong>Desa Harmoni:</strong> Pembagian sembako untuk warga yang membutuhkan, hari Jumat pukul 10.00 WIB.</li>
+        <li><strong>Desa Sejahtera:</strong> Program beasiswa untuk siswa berprestasi. Informasi lengkap di kantor desa.</li>
+        <li><strong>Desa Makmur:</strong> Perbaikan jalan utama dimulai Senin depan. Harap gunakan jalur alternatif.</li>
+      </ul>
+    </div>
+  </main>
+
+  <script src="Js/pengumuman.js"></script>
+</body>
+</html>
